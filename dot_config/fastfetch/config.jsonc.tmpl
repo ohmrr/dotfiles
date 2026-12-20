@@ -1,8 +1,9 @@
+{{- $cachyos := eq .profile "cachyos" -}}
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "logo": {
     "type": "auto",
-    "source": "{{ ternary `arch` `auto` (eq .profile `cachyos`) }}",
+    "source": "{{ ternary `arch` `auto` $cachyos }}",
     "padding": {
       "top": 0,
       "left": 0,
@@ -10,8 +11,8 @@
       "bottom": 0
     },
     "color": {
-      "1": "#63d3de",
-      "2": "#63cbcf"
+      "1": "{{ ternary `cyan` `#63d3de` $cachyos }}",
+      "2": "{{ ternary `blue` `#63cbcf` $cachyos }}"
     }
   },
   "modules": [
@@ -39,15 +40,16 @@
   ],
   "display": {
     "color": {
-      "keys": "#81d3de",
-      "title": "#b1cbcf"
+      "keys": "{{ ternary `cyan` `#81d3de` $cachyos }}",
+      "title": "{{ ternary `blue` `#b1cbcf` $cachyos }}"
     },
     "percent": {
       "color": {
-        "green": "#b9c6ea",
-        "yellow": "#81d3de",
-        "red": "#ffb4ab"
+        "green": "{{ ternary `green` `#b9c6ea` $cachyos }}",
+        "yellow": "{{ ternary `yellow` `#81d3de` $cachyos }}",
+        "red": "{{ ternary `red` `#ffb4ab` $cachyos }}"
       }
     }
   }
 }
+
